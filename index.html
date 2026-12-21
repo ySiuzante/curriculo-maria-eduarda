@@ -4,119 +4,126 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Currículo de Maria Eduarda de Freitas Rodrigues, graduanda em Ciências Biológicas, de Ubatuba, SP.">
-  <meta name="theme-color" content="#062c3a">
+  <meta name="theme-color" content="#072f3b">
   <title>Maria Eduarda de Freitas Rodrigues · Currículo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <div class="progress" aria-hidden="true"></div>
+  <a class="pular" href="#sobre">Pular para o conteúdo</a>
+  <div class="progresso" aria-hidden="true"></div>
 
-  <!-- Mata nas laterais da tela (espelhada), aparece ao descer da apresentação -->
-  <div class="mato-fixed mato-e" aria-hidden="true"><div data-art="fern"></div></div>
-  <div class="mato-fixed mato-d" aria-hidden="true"><div data-art="fern"></div></div>
+  <!-- Mata nas laterais da tela, espelhada, aparece depois da apresentação -->
+  <div class="mata-lateral mata-e" aria-hidden="true"><div data-art="fern"></div></div>
+  <div class="mata-lateral mata-d" aria-hidden="true"><div data-art="fern"></div></div>
 
-  <header class="topnav">
-    <nav class="topnav-inner" aria-label="Seções do currículo">
-      <a href="#inicio" class="brand">Maria Eduarda</a>
-      <ul>
-        <li><a href="#objetivo">Objetivo</a></li>
-        <li><a href="#formacao">Formação</a></li>
-        <li><a href="#cursos">Cursos</a></li>
-        <li><a href="#experiencia">Experiência</a></li>
-        <li><a href="#caderno">Caderno</a></li>
-        <li><a href="#galeria">Fotos</a></li>
-        <li><a href="#producoes">Produções</a></li>
-        <li><a href="#habilidades">Habilidades</a></li>
-      </ul>
+  <header class="cabecalho" id="cabecalho">
+    <a class="marca" href="#inicio">Maria Eduarda</a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="menu-barras" aria-hidden="true"></span>
+      <span class="sr-only">Abrir menu</span>
+    </button>
+    <nav class="menu" id="menu" aria-label="Seções do currículo">
+      <a href="#sobre">Sobre</a>
+      <a href="#formacao">Formação</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#caderno">Caderno</a>
+      <a href="#fotos">Fotos</a>
+      <a href="#producoes">Produções</a>
+      <a href="#habilidades">Habilidades</a>
     </nav>
   </header>
 
   <main>
 
-    <!-- ============ MAR: APRESENTAÇÃO ============ -->
-    <section id="inicio" class="hero" style="--bg: #f6ecd2;">
-      <div class="rays" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <div class="bubbles" aria-hidden="true"></div>
-      <div class="swimmer s-right" style="--y: 17%; --dur: 36s; --delay: 0s;" aria-hidden="true">
-        <div class="face"><div class="bob" data-art="turtle"></div></div>
-      </div>
-      <div class="swimmer s-left" style="--y: 64%; --dur: 46s; --delay: -20s;" aria-hidden="true">
-        <div class="face"><div class="bob" data-art="turtle"></div></div>
+    <!-- ============ APRESENTAÇÃO: MAR ============ -->
+    <section id="inicio" class="hero">
+      <div class="hero-mar" aria-hidden="true">
+        <div class="raios"><span></span><span></span><span></span></div>
+        <div class="bolhas"></div>
+        <div class="nadador n-direita"><div class="face"><div class="balanco" data-art="turtle"></div></div></div>
+        <div class="nadador n-esquerda"><div class="face"><div class="balanco" data-art="turtle"></div></div></div>
       </div>
 
-      <div class="hero-inner wrap">
-        <div class="hero-text">
-          <p class="eyebrow">Currículo · Ciências Biológicas</p>
+      <div class="wrap hero-grade">
+        <div class="hero-texto">
+          <p class="hero-chamada">Currículo · Ciências Biológicas</p>
           <h1>Maria Eduarda de Freitas Rodrigues</h1>
-          <p class="lead">Graduanda em Ciências Biológicas, cursando o 5º período, com capacitação em pesquisa e conservação de <strong>tartarugas marinhas</strong> pelo TAMAR.</p>
-          <ul class="chips">
+          <p class="lead">Graduanda em Ciências Biológicas, no 5º período, com capacitação em pesquisa e conservação de <strong>tartarugas marinhas</strong> pelo TAMAR.</p>
+          <ul class="fatos">
             <li>20 anos</li>
             <li>Ubatuba, SP</li>
           </ul>
-          <div class="contact">
-            <a href="mailto:rodriguezeduarda@gmail.com">rodriguezeduarda@gmail.com</a>
-            <a href="tel:+5512991584192">(12) 99158-4192</a>
-          </div>
-          <a class="btn" href="#objetivo">Ver o currículo ↓</a>
+          <ul class="contato">
+            <li><a href="mailto:rodriguezeduarda@gmail.com">rodriguezeduarda@gmail.com</a></li>
+            <li><a href="tel:+5512991584192">(12) 99158-4192</a></li>
+          </ul>
         </div>
 
-        <figure class="photo">
-          <div class="photo-ring" aria-hidden="true"></div>
-          <img src="assets/foto.png" alt="Foto de Maria Eduarda de Freitas Rodrigues">
+        <figure class="janela">
+          <div class="janela-arco">
+            <img src="assets/foto.png" alt="Foto de Maria Eduarda de Freitas Rodrigues" width="326" height="435">
+            <div class="janela-agua" aria-hidden="true">
+              <svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q50 10 100 30 T200 30 T300 30 T400 30 V60 H0Z"/></svg>
+            </div>
+          </div>
         </figure>
       </div>
-      <div class="divider" aria-hidden="true"></div>
+
+      <a class="descer" href="#sobre" aria-label="Ir para o objetivo profissional">
+        <span aria-hidden="true">↓</span>
+      </a>
+      <div class="onda-base" aria-hidden="true"></div>
     </section>
 
     <!-- ============ OBJETIVO ============ -->
-    <section id="objetivo" class="sec areia" style="--bg: #f6ecd2;">
-      <div class="divider" aria-hidden="true"></div>
-      <div class="wrap narrow">
-        <h2 class="titulo reveal"><span class="ico" aria-hidden="true">🎯</span> Objetivo profissional</h2>
-        <p class="texto reveal">Quero aprofundar minhas experiências na área por meio do estágio, aprendendo cada vez mais e me desenvolvendo para o meu futuro profissional. Sou dedicada, tenho vontade de crescer na área e desejo contribuir da melhor forma possível, dando sempre o meu melhor e fazendo a diferença no ambiente em que eu atuar.</p>
+    <section id="sobre" class="secao areia">
+      <div class="wrap estreito">
+        <h2 class="reveal">Objetivo profissional</h2>
+        <p class="texto-grande reveal">Quero aprofundar minhas experiências na área por meio do estágio, aprendendo cada vez mais e me desenvolvendo para o meu futuro profissional. Sou dedicada, tenho vontade de crescer na área e desejo contribuir da melhor forma possível, dando sempre o meu melhor e fazendo a diferença no ambiente em que eu atuar.</p>
       </div>
     </section>
 
     <!-- ============ FORMAÇÃO ============ -->
-    <section id="formacao" class="sec lagoa" style="--bg: #e2f6f0;">
-      <div class="divider" aria-hidden="true"></div>
+    <section id="formacao" class="secao lagoa">
       <div class="wrap">
-        <h2 class="titulo reveal"><span class="ico" aria-hidden="true">🎓</span> Formação acadêmica</h2>
-        <div class="card formacao reveal">
-          <span class="badge">Em andamento</span>
+        <h2 class="reveal">Formação acadêmica</h2>
+        <article class="cartao formacao reveal">
+          <p class="selo">Em andamento</p>
           <h3>Bacharelado em Ciências Biológicas</h3>
           <p class="instituicao">Centro Universitário Módulo · Martim de Sá</p>
-          <p class="meta">Graduanda · cursando o 5º período</p>
-          <div class="fish-track" aria-hidden="true">
-            <span class="peixe p1" style="--top: 6px; --dur: 15s; --delay: 0s;"><span class="fish-wrap" data-art="fish" data-cor="#ff9a5c"></span></span>
-            <span class="peixe p2 e" style="--top: 28px; --dur: 19s; --delay: -6s;"><span class="fish-wrap" data-art="fish" data-cor="#ffd166"></span></span>
-            <span class="peixe p3" style="--top: 16px; --dur: 23s; --delay: -12s;"><span class="fish-wrap" data-art="fish" data-cor="#7ec8e3"></span></span>
-            <span class="peixe p4 e" style="--top: 34px; --dur: 17s; --delay: -3s;"><span class="fish-wrap" data-art="fish" data-cor="#f4a261"></span></span>
+          <p class="detalhe">Graduanda, cursando o 5º período.</p>
+          <div class="cardume" aria-hidden="true">
+            <span class="peixe p1" style="--topo: 4px; --dur: 15s; --atraso: 0s;" data-art="fish" data-cor="#ff9a5c"></span>
+            <span class="peixe p2 e" style="--topo: 26px; --dur: 19s; --atraso: -6s;" data-art="fish" data-cor="#ffd166"></span>
+            <span class="peixe p3" style="--topo: 14px; --dur: 23s; --atraso: -12s;" data-art="fish" data-cor="#7ec8e3"></span>
+            <span class="peixe p4 e" style="--topo: 32px; --dur: 17s; --atraso: -3s;" data-art="fish" data-cor="#f4a261"></span>
           </div>
-        </div>
+        </article>
       </div>
     </section>
 
     <!-- ============ CURSOS ============ -->
-    <section id="cursos" class="sec lagoa" style="--bg: #e2f6f0;">
-      <div class="divider" aria-hidden="true"></div>
+    <section id="cursos" class="secao lagoa">
       <div class="wrap">
-        <h2 class="titulo reveal"><span class="ico" aria-hidden="true">📚</span> Cursos e capacitações</h2>
-        <div class="grid-cursos">
-          <article class="card curso destaque reveal">
-            <span class="badge destaque-badge">Destaque</span>
+        <h2 class="reveal">Cursos e capacitações</h2>
+        <div class="grade-cursos">
+          <article class="cartao curso destaque reveal">
             <div class="curso-topo">
-              <div class="turtle-badge" data-art="turtle"></div>
-              <div class="horas"><strong>162</strong><span>horas</span></div>
+              <div class="ilustra-tartaruga" data-art="turtle"></div>
+              <p class="horas"><strong>162</strong> horas</p>
             </div>
             <h3>Capacitação em pesquisa e conservação de tartarugas marinhas</h3>
             <p class="instituicao">TAMAR</p>
+            <p class="selo destaque-selo">Destaque</p>
           </article>
-
-          <article class="card curso reveal">
+          <article class="cartao curso reveal">
             <div class="curso-topo">
-              <div class="horas horas-sm"><strong>13</strong><span>horas</span></div>
+              <p class="horas horas-verde"><strong>13</strong> horas</p>
             </div>
             <h3>Geolocalização e inventário de árvores nativas</h3>
             <p class="instituicao">Senar</p>
@@ -126,22 +133,19 @@
     </section>
 
     <!-- ============ EXPERIÊNCIA ============ -->
-    <section id="experiencia" class="sec areia" style="--bg: #f6ecd2;">
-      <div class="divider" aria-hidden="true"></div>
+    <section id="experiencia" class="secao areia">
       <div class="wrap">
-        <h2 class="titulo reveal"><span class="ico" aria-hidden="true">💼</span> Experiência profissional</h2>
-        <ol class="timeline">
+        <h2 class="reveal">Experiência profissional</h2>
+        <ol class="linha-tempo">
           <li class="reveal">
-            <span class="dot" aria-hidden="true"></span>
-            <div class="card">
+            <div class="cartao">
               <h3>Auxiliar administrativa</h3>
               <p class="instituicao">Apeau Saúde</p>
               <p>Atuação na parte administrativa da instituição, com apoio à recepção da unidade, orientando e direcionando pais e responsáveis.</p>
             </div>
           </li>
           <li class="reveal">
-            <span class="dot" aria-hidden="true"></span>
-            <div class="card">
+            <div class="cartao">
               <h3>Auxiliar de marinheiro</h3>
               <p class="instituicao">Embarcação HULK</p>
               <p>Atendimento ao público e apoio às demandas da embarcação.</p>
@@ -151,36 +155,33 @@
       </div>
     </section>
 
-    <!-- ============ CADERNO DE CAMPO (novo) ============ -->
-    <section id="caderno" class="sec campo" style="--bg: #e6f4e3;">
-      <div class="divider" aria-hidden="true"></div>
-      <div class="critter ladybug" aria-hidden="true"><div data-art="ladybug"></div></div>
-      <div class="critter abelha" aria-hidden="true"><div data-art="bee"></div></div>
+    <!-- ============ CADERNO DE CAMPO ============ -->
+    <section id="caderno" class="secao campo">
+      <div class="bichos" aria-hidden="true">
+        <span class="bicho joaninha" data-art="ladybug"></span>
+        <span class="bicho abelha" data-art="bee"></span>
+      </div>
       <div class="wrap">
-        <h2 class="titulo reveal"><span class="ico" aria-hidden="true">🔬</span> Caderno de campo</h2>
-        <p class="subtitulo reveal">Um resumo visual das vivências ligadas à biologia.</p>
-        <div class="grid-fichas">
+        <h2 class="reveal">Caderno de campo</h2>
+        <p class="apoio reveal">Um resumo visual das vivências ligadas à biologia.</p>
+        <div class="grade-fichas">
           <article class="ficha reveal">
-            <figure class="ilustra" data-art="turtle-ficha"></figure>
-            <span class="n">Espécime 01</span>
+            <figure class="ilustra" data-art="turtle"></figure>
             <h3>Tartarugas marinhas</h3>
             <p>Capacitação em pesquisa e conservação, pelo TAMAR (162 horas).</p>
           </article>
           <article class="ficha reveal">
             <figure class="ilustra" data-art="tree"></figure>
-            <span class="n">Espécime 02</span>
             <h3>Árvores nativas</h3>
             <p>Geolocalização e inventário de árvores nativas, pelo Senar (13 horas).</p>
           </article>
           <article class="ficha reveal">
             <figure class="ilustra" data-art="kokedama"></figure>
-            <span class="n">Espécime 03</span>
             <h3>Kokedamas</h3>
             <p>Produção para exposição no Parque Juqueriquerê, em Caraguatatuba.</p>
           </article>
           <article class="ficha reveal">
             <figure class="ilustra" data-art="boat"></figure>
-            <span class="n">Espécime 04</span>
             <h3>Ambiente marinho</h3>
             <p>Auxiliar de marinheiro na embarcação HULK, com atendimento ao público.</p>
           </article>
@@ -188,38 +189,38 @@
       </div>
     </section>
 
-    <!-- ============ GALERIA DE CAMPO (fotos) ============ -->
-    <section id="galeria" class="sec galeria" style="--bg: #e2f6f0;">
-      <div class="divider" aria-hidden="true"></div>
+    <!-- ============ FOTOS ============ -->
+    <section id="fotos" class="secao lagoa">
       <div class="wrap">
-        <h2 class="titulo reveal"><span class="ico" aria-hidden="true">📸</span> Momentos de campo</h2>
-        <p class="subtitulo reveal">Fotos do trabalho com tartarugas marinhas.</p>
-        <div class="galeria-grid">
-          <figure class="foto-campo reveal">
-            <img src="assets/campo-praia.jpg" alt="Maria Eduarda medindo uma tartaruga marinha na areia da praia" loading="lazy">
-            <figcaption>Medição de tartaruga na praia</figcaption>
-          </figure>
-          <figure class="foto-campo reveal">
-            <img src="assets/campo-base.jpg" alt="Maria Eduarda em passarela de um centro de conservação de tartarugas, ao lado de um tanque" loading="lazy">
-            <figcaption>No centro de conservação</figcaption>
-          </figure>
-          <figure class="foto-campo reveal">
-            <img src="assets/campo-tanque.jpg" alt="Maria Eduarda ao lado de uma tartaruga marinha em um tanque" loading="lazy">
-            <figcaption>Com uma tartaruga no tanque</figcaption>
-          </figure>
+        <h2 class="reveal">Momentos de campo</h2>
+        <p class="apoio reveal">Fotos do trabalho com tartarugas marinhas. Toque em uma foto para ampliar.</p>
+        <div class="grade-fotos">
+          <button class="foto reveal" type="button" data-foto="assets/campo-praia.jpg" data-legenda="Medição de tartaruga na praia">
+            <img src="assets/campo-praia.jpg" alt="Maria Eduarda medindo uma tartaruga marinha na areia da praia" loading="lazy" width="1200" height="1600">
+            <span>Medição de tartaruga na praia</span>
+          </button>
+          <button class="foto reveal" type="button" data-foto="assets/campo-base.jpg" data-legenda="No centro de conservação">
+            <img src="assets/campo-base.jpg" alt="Maria Eduarda em passarela de um centro de conservação de tartarugas, ao lado de um tanque" loading="lazy" width="1200" height="1600">
+            <span>No centro de conservação</span>
+          </button>
+          <button class="foto reveal" type="button" data-foto="assets/campo-tanque.jpg" data-legenda="Com uma tartaruga no tanque">
+            <img src="assets/campo-tanque.jpg" alt="Maria Eduarda ao lado de uma tartaruga marinha em um tanque" loading="lazy" width="1068" height="1600">
+            <span>Com uma tartaruga no tanque</span>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- ============ MATA: PRODUÇÕES & HABILIDADES ============ -->
-    <section id="producoes" class="sec mata" style="--bg: #1d4d33;">
-      <div class="divider" aria-hidden="true"></div>
-      <div class="leaves" aria-hidden="true"></div>
-      <div class="critter borboleta" aria-hidden="true"><div data-art="butterfly"></div></div>
+    <!-- ============ MATA: PRODUÇÕES E HABILIDADES ============ -->
+    <section id="producoes" class="secao mata">
+      <div class="vagalumes" aria-hidden="true"></div>
+      <div class="bichos" aria-hidden="true">
+        <span class="bicho borboleta" data-art="butterfly"></span>
+      </div>
       <div class="wrap">
-        <h2 class="titulo reveal"><span class="ico" aria-hidden="true">🌿</span> Produções técnicas</h2>
-        <div class="producao-wrap">
-          <article class="card producao reveal">
+        <h2 class="reveal">Produções técnicas</h2>
+        <div class="produ-grade">
+          <article class="cartao escuro reveal">
             <h3>Produção de kokedamas</h3>
             <p>Produção de kokedamas para exposição no Parque Juqueriquerê, em Caraguatatuba.</p>
           </article>
@@ -228,33 +229,40 @@
       </div>
     </section>
 
-    <section id="habilidades" class="sec mata" style="--bg: #173d28;">
-      <div class="divider" aria-hidden="true"></div>
-      <div class="leaves" aria-hidden="true"></div>
+    <section id="habilidades" class="secao mata mata-2">
+      <div class="vagalumes" aria-hidden="true"></div>
       <div class="wrap">
-        <h2 class="titulo reveal"><span class="ico" aria-hidden="true">⭐</span> Habilidades complementares</h2>
-        <ul class="skills">
-          <li class="reveal"><span aria-hidden="true">🗣️</span> Boa comunicação</li>
-          <li class="reveal"><span aria-hidden="true">🤝</span> Dedicada, proativa e responsável</li>
-          <li class="reveal"><span aria-hidden="true">👥</span> Facilidade em trabalhar em grupo</li>
-          <li class="reveal"><span aria-hidden="true">🧑‍🤝‍🧑</span> Facilidade com o atendimento ao público</li>
+        <h2 class="reveal">Habilidades complementares</h2>
+        <ul class="habilidades">
+          <li class="reveal">Boa comunicação</li>
+          <li class="reveal">Dedicada, proativa e responsável</li>
+          <li class="reveal">Facilidade em trabalhar em grupo</li>
+          <li class="reveal">Facilidade com o atendimento ao público</li>
         </ul>
       </div>
-      <div class="critter caracol" aria-hidden="true"><div data-art="snail"></div></div>
+      <div class="bichos" aria-hidden="true">
+        <span class="bicho caracol" data-art="snail"></span>
+      </div>
     </section>
 
   </main>
 
   <footer class="rodape">
-    <div class="divider" aria-hidden="true"></div>
-    <div class="areia-praia" aria-hidden="true">
-      <div class="walker" data-art="turtle"></div>
+    <div class="praia" aria-hidden="true">
+      <div class="passeio" data-art="turtle"></div>
     </div>
-    <div class="wrap rodape-inner">
+    <div class="wrap rodape-texto">
       <p class="rodape-nome">Maria Eduarda de Freitas Rodrigues</p>
       <p>Ubatuba, SP · <a href="mailto:rodriguezeduarda@gmail.com">rodriguezeduarda@gmail.com</a> · <a href="tel:+5512991584192">(12) 99158-4192</a></p>
     </div>
   </footer>
+
+  <!-- Visualizador de fotos -->
+  <dialog class="visualizador" id="visualizador" aria-label="Foto ampliada">
+    <button class="fechar" type="button" aria-label="Fechar foto">×</button>
+    <img alt="">
+    <p class="legenda-foto"></p>
+  </dialog>
 
   <script src="js/main.js"></script>
 </body>
