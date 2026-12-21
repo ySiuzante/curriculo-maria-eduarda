@@ -220,16 +220,38 @@
   var caixa = document.getElementById('visualizador');
   var imgCaixa = caixa.querySelector('img');
   var legCaixa = caixa.querySelector('.legenda-foto');
-  document.querySelectorAll('.foto').forEach(function (botao) {
+  var fotos = Array.prototype.slice.call(document.querySelectorAll('.foto'));
+  var atual = 0;
+  function mostrar(i) {
+    atual = (i + fotos.length) % fotos.length;
+    var botao = fotos[atual];
+    imgCaixa.src = botao.getAttribute('data-foto');
+    imgCaixa.alt = botao.querySelector('img').alt;
+    legCaixa.textContent = botao.getAttribute('data-legenda') + '  ·  ' + (atual + 1) + ' de ' + fotos.length;
+  }
+  fotos.forEach(function (botao, i) {
     botao.addEventListener('click', function () {
-      imgCaixa.src = botao.getAttribute('data-foto');
-      imgCaixa.alt = botao.querySelector('img').alt;
-      legCaixa.textContent = botao.getAttribute('data-legenda');
+      mostrar(i);
       if (typeof caixa.showModal === 'function') caixa.showModal();
     });
   });
   caixa.querySelector('.fechar').addEventListener('click', function () { caixa.close(); });
+  caixa.querySelector('.anterior').addEventListener('click', function () { mostrar(atual - 1); });
+  caixa.querySelector('.proxima').addEventListener('click', function () { mostrar(atual + 1); });
   caixa.addEventListener('click', function (e) { if (e.target === caixa) caixa.close(); });
+  caixa.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') mostrar(atual - 1);
+    if (e.key === 'ArrowRight') mostrar(atual + 1);
+  });
+  /* deslizar o dedo na foto ampliada troca de foto */
+  var toqueX = null;
+  caixa.addEventListener('touchstart', function (e) { toqueX = e.touches[0].clientX; }, { passive: true });
+  caixa.addEventListener('touchend', function (e) {
+    if (toqueX === null) return;
+    var dx = e.changedTouches[0].clientX - toqueX;
+    if (Math.abs(dx) > 50) mostrar(atual + (dx < 0 ? 1 : -1));
+    toqueX = null;
+  });
 
   if (reduzir) return;
 
@@ -246,6 +268,25 @@
       b.style.animationDuration = (8 + Math.random() * 8) + 's';
       b.style.animationDelay = (-Math.random() * 14) + 's';
       bolhas.appendChild(b);
+    }
+  }
+
+  /* ---------- NEVE MARINHA: partículas finas descendo devagar ---------- */
+  var neve = document.querySelector('.neve-marinha');
+  if (neve) {
+    var qtd = window.innerWidth < 600 ? 22 : 40;
+    for (var n = 0; n < qtd; n++) {
+      var f = document.createElement('span');
+      var t = rnd(1.2, 3.4);
+      f.className = 'floco';
+      f.style.width = t + 'px';
+      f.style.height = t + 'px';
+      f.style.left = rnd(0, 100) + '%';
+      f.style.opacity = rnd(0.3, 0.8);
+      f.style.animationDuration = rnd(14, 30) + 's';
+      f.style.animationDelay = (-rnd(0, 30)) + 's';
+      if (t < 2) f.style.filter = 'blur(0.6px)';
+      neve.appendChild(f);
     }
   }
 

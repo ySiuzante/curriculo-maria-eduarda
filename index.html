@@ -17,8 +17,16 @@
   <div class="progresso" aria-hidden="true"></div>
 
   <!-- Mata nas laterais da tela, espelhada, aparece depois da apresentação -->
-  <div class="mata-lateral mata-e" aria-hidden="true"><div data-art="fern"></div></div>
-  <div class="mata-lateral mata-d" aria-hidden="true"><div data-art="fern"></div></div>
+  <div class="mata-lateral mata-e" aria-hidden="true">
+    <img class="fronde f1" src="assets/plantas/samambaia.webp" alt="" width="741" height="703" decoding="async">
+    <img class="fronde f2" src="assets/plantas/samambaia.webp" alt="" width="741" height="703" decoding="async">
+    <img class="fronde f3" src="assets/plantas/samambaia.webp" alt="" width="741" height="703" decoding="async">
+  </div>
+  <div class="mata-lateral mata-d" aria-hidden="true">
+    <img class="fronde f1" src="assets/plantas/samambaia.webp" alt="" width="741" height="703" decoding="async">
+    <img class="fronde f2" src="assets/plantas/samambaia.webp" alt="" width="741" height="703" decoding="async">
+    <img class="fronde f3" src="assets/plantas/samambaia.webp" alt="" width="741" height="703" decoding="async">
+  </div>
 
   <header class="cabecalho" id="cabecalho">
     <a class="marca" href="#inicio">Maria Eduarda</a>
@@ -44,9 +52,10 @@
     <section id="inicio" class="hero">
       <div class="hero-mar" aria-hidden="true">
         <div class="raios"><span></span><span></span><span></span></div>
+        <div class="neve-marinha"></div>
         <div class="bolhas"></div>
         <div class="nadador n-direita"><div class="face"><div class="balanco" data-art="turtle"></div></div></div>
-        <div class="nadador n-esquerda"><div class="face"><div class="balanco" data-art="turtle"></div></div></div>
+        <div class="nadador n-esquerda longe"><div class="face"><div class="balanco" data-art="turtle"></div></div></div>
       </div>
 
       <div class="wrap hero-grade">
@@ -66,22 +75,23 @@
 
         <figure class="janela">
           <div class="janela-arco">
-            <img src="assets/foto.png" alt="Foto de Maria Eduarda de Freitas Rodrigues" width="326" height="435">
-            <div class="janela-agua" aria-hidden="true">
-              <svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q50 10 100 30 T200 30 T300 30 T400 30 V60 H0Z"/></svg>
-            </div>
+            <img src="assets/campo-praia.jpg" alt="Maria Eduarda medindo o casco de uma tartaruga marinha na areia da praia" width="1200" height="1600" fetchpriority="high">
           </div>
+          <figcaption>Em campo, medindo uma tartaruga marinha</figcaption>
         </figure>
       </div>
 
       <a class="descer" href="#sobre" aria-label="Ir para o objetivo profissional">
         <span aria-hidden="true">↓</span>
       </a>
+      <img class="planta-hero ph-e" src="assets/plantas/samambaia.webp" alt="" aria-hidden="true" width="741" height="703" decoding="async">
+      <img class="planta-hero ph-d" src="assets/plantas/samambaia.webp" alt="" aria-hidden="true" width="741" height="703" decoding="async">
       <div class="onda-base" aria-hidden="true"></div>
     </section>
 
     <!-- ============ OBJETIVO ============ -->
     <section id="sobre" class="secao areia">
+      <img class="ramo ramo-d" src="assets/plantas/ramo-folhas.webp" alt="" aria-hidden="true" width="500" height="538" loading="lazy" decoding="async">
       <div class="wrap estreito">
         <h2 class="reveal">Objetivo profissional</h2>
         <p class="texto-grande reveal">Quero aprofundar minhas experiências na área por meio do estágio, aprendendo cada vez mais e me desenvolvendo para o meu futuro profissional. Sou dedicada, tenho vontade de crescer na área e desejo contribuir da melhor forma possível, dando sempre o meu melhor e fazendo a diferença no ambiente em que eu atuar.</p>
@@ -157,6 +167,7 @@
 
     <!-- ============ CADERNO DE CAMPO ============ -->
     <section id="caderno" class="secao campo">
+      <img class="ramo ramo-e" src="assets/plantas/ramo-folhas.webp" alt="" aria-hidden="true" width="500" height="538" loading="lazy" decoding="async">
       <div class="bichos" aria-hidden="true">
         <span class="bicho joaninha" data-art="ladybug"></span>
         <span class="bicho abelha" data-art="bee"></span>
@@ -194,20 +205,21 @@
       <div class="wrap">
         <h2 class="reveal">Momentos de campo</h2>
         <p class="apoio reveal">Fotos do trabalho com tartarugas marinhas. Toque em uma foto para ampliar.</p>
-        <div class="grade-fotos">
-          <button class="foto reveal" type="button" data-foto="assets/campo-praia.jpg" data-legenda="Medição de tartaruga na praia">
+        <div class="grade-fotos" id="galeria">
+          <button class="foto foto-praia reveal" type="button" data-foto="assets/campo-praia.jpg" data-legenda="Medição de tartaruga na praia">
             <img src="assets/campo-praia.jpg" alt="Maria Eduarda medindo uma tartaruga marinha na areia da praia" loading="lazy" width="1200" height="1600">
-            <span>Medição de tartaruga na praia</span>
+            <span class="foto-legenda">Medição de tartaruga na praia</span>
           </button>
-          <button class="foto reveal" type="button" data-foto="assets/campo-base.jpg" data-legenda="No centro de conservação">
-            <img src="assets/campo-base.jpg" alt="Maria Eduarda em passarela de um centro de conservação de tartarugas, ao lado de um tanque" loading="lazy" width="1200" height="1600">
-            <span>No centro de conservação</span>
-          </button>
-          <button class="foto reveal" type="button" data-foto="assets/campo-tanque.jpg" data-legenda="Com uma tartaruga no tanque">
+          <button class="foto foto-tanque reveal" type="button" data-foto="assets/campo-tanque.jpg" data-legenda="Com uma tartaruga no tanque">
             <img src="assets/campo-tanque.jpg" alt="Maria Eduarda ao lado de uma tartaruga marinha em um tanque" loading="lazy" width="1068" height="1600">
-            <span>Com uma tartaruga no tanque</span>
+            <span class="foto-legenda">Com uma tartaruga no tanque</span>
+          </button>
+          <button class="foto foto-base reveal" type="button" data-foto="assets/campo-base.jpg" data-legenda="No centro de conservação">
+            <img src="assets/campo-base.jpg" alt="Maria Eduarda em passarela de um centro de conservação de tartarugas, ao lado de um tanque" loading="lazy" width="1200" height="1600">
+            <span class="foto-legenda">No centro de conservação</span>
           </button>
         </div>
+        <p class="dica-deslize" aria-hidden="true">Deslize para ver mais fotos →</p>
       </div>
     </section>
 
@@ -254,12 +266,15 @@
     <div class="wrap rodape-texto">
       <p class="rodape-nome">Maria Eduarda de Freitas Rodrigues</p>
       <p>Ubatuba, SP · <a href="mailto:rodriguezeduarda@gmail.com">rodriguezeduarda@gmail.com</a> · <a href="tel:+5512991584192">(12) 99158-4192</a></p>
+      <p class="creditos">Plantas decorativas: samambaia, foto de <a href="https://commons.wikimedia.org/wiki/File:Fern-leaf-oliv-2.jpg" rel="noopener">Olegivvit</a> (Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR" rel="noopener">CC BY-SA 3.0</a>), com fundo removido e a versão recortada sob a mesma licença; ramo de folhas, foto de <a href="https://commons.wikimedia.org/wiki/File:Leaf_leaves_white_background.jpg" rel="noopener">Titus Tscharntke</a> (domínio público), com fundo removido.</p>
     </div>
   </footer>
 
   <!-- Visualizador de fotos -->
   <dialog class="visualizador" id="visualizador" aria-label="Foto ampliada">
     <button class="fechar" type="button" aria-label="Fechar foto">×</button>
+    <button class="navegar anterior" type="button" aria-label="Foto anterior">‹</button>
+    <button class="navegar proxima" type="button" aria-label="Próxima foto">›</button>
     <img alt="">
     <p class="legenda-foto"></p>
   </dialog>
