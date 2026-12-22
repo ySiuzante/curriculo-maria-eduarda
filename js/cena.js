@@ -373,7 +373,7 @@
   ];
 
   /* ---------- bichos, ondulações e reação ao ponteiro ---------- */
-  var ondas = [], onda4 = new Float32Array(32), camX = 0, camY = 0, alvoX = 0, alvoY = 0, merg = 0, expira = 4;
+  var ondas = [], onda4 = new Float32Array(32), camX = 0, camY = 0, alvoX = 0, alvoY = 0, merg = 0, mergIni = 0, expira = 4;
   var vida = !calmo && window.Vida ? window.Vida(gt, programa, {
     proj: function () { return proj; }, escala: function () { return escT; },
     medidas: function () { return { L: L, A: A, ALT: ALT, largM: largM, y: scrollY }; },
@@ -453,7 +453,7 @@
   var ult = 0, rolAnt = scrollY, tempo = 4, quadro = 0;
   function desenhar(dt) {
     var y = scrollY, topo = faixa.getBoundingClientRect().top, costaTela = costa - y, linha = 0;
-    if (merg > 0) { merg = y > A * .35 ? 0 : Math.max(0, merg - dt / 2.1); linha = A * 1.05 * merg * merg * (3 - 2 * merg); cTart.style.transform = merg ? 'translateY(' + linha.toFixed(1) + 'px)' : ''; }
+    if (merg > 0) { mergIni = mergIni || performance.now(); merg = y > A * .35 ? 0 : Math.max(0, 1 - (performance.now() - mergIni) / 2100); linha = A * 1.05 * merg * merg * (3 - 2 * merg); cTart.style.transform = merg ? 'translateY(' + linha.toFixed(1) + 'px)' : ''; }
     onda4.fill(0); ondas.forEach(function (o, i) { o.t += dt; onda4.set([o.x, o.y, o.t, o.t < 2.4 ? o.f : 0], i * 4); });
     camX += (alvoX - camX) * Math.min(1, dt * 2); camY += (alvoY - camY) * Math.min(1, dt * 2);
     if (calmo || merg || quadro++ % 2 === 0) {
