@@ -43,19 +43,19 @@
 
     <section class="bloco mar dupla" id="objetivo">
       <div class="objetivo">
-        <h2 class="emerge">Objetivo profissional</h2>
+        <h2 data-letras class="emerge">Objetivo profissional</h2>
         <p class="grande emerge">Quero aprofundar minhas experiências na área por meio do estágio, aprendendo cada vez mais e me desenvolvendo para o meu futuro profissional.</p>
         <p class="emerge">Sou dedicada, tenho vontade de crescer na área e desejo contribuir da melhor forma possível, dando sempre o meu melhor e fazendo a diferença no ambiente em que eu atuar.</p>
       </div>
       <div class="formacao" id="formacao">
-        <h2 class="emerge">Formação acadêmica</h2>
+        <h2 data-letras class="emerge">Formação acadêmica</h2>
         <h3 class="emerge">Bacharelado em Ciências Biológicas</h3>
         <p class="emerge">Centro Universitário Módulo, Martim de Sá<br>Cursando o 5º período</p>
       </div>
     </section>
 
     <section class="bloco mar" id="cursos">
-      <h2 class="emerge">Cursos</h2>
+      <h2 data-letras class="emerge">Cursos</h2>
       <article class="curso">
         <h3 class="emerge">Capacitação em pesquisa e conservação de tartarugas marinhas</h3>
         <p class="emerge">TAMAR, 162 horas</p>
@@ -70,7 +70,7 @@
     </section>
 
     <section class="mar" id="fotos" aria-labelledby="titulo-fotos">
-      <h2 class="bloco-titulo emerge" id="titulo-fotos">Em campo</h2>
+      <h2 data-letras class="bloco-titulo emerge" id="titulo-fotos">Em campo</h2>
       <div class="fotos">
         <button type="button" class="emerge" data-foto="0">
           <img src="assets/campo-tanque.jpg" width="1068" height="1600" loading="lazy" alt="Maria Eduarda sorrindo ao lado de um tanque, enquanto uma tartaruga marinha ergue a cabeça para fora da água">
@@ -91,7 +91,7 @@
     <div class="orla" id="orla" aria-hidden="true"><canvas id="rastros"></canvas></div>
 
     <section class="bloco praia" id="experiencia">
-      <h2 class="emerge">Experiência profissional</h2>
+      <h2 data-letras class="emerge">Experiência profissional</h2>
       <div class="empregos">
         <article class="emerge">
           <h3>Auxiliar administrativa</h3>
@@ -118,14 +118,14 @@
         </div>
       </div>
       <div class="producao">
-        <h2 class="emerge">Produções técnicas</h2>
+        <h2 data-letras class="emerge">Produções técnicas</h2>
         <h3 class="emerge">Produção de kokedamas</h3>
         <p class="emerge">Kokedamas produzidas para exposição no Parque Juqueriquerê, em Caraguatatuba.</p>
       </div>
     </section>
 
     <section class="bloco mata" id="habilidades">
-      <h2 class="emerge">Habilidades complementares</h2>
+      <h2 data-letras class="emerge">Habilidades complementares</h2>
       <ul class="habilidades">
         <li class="emerge">Boa comunicação</li>
         <li class="emerge">Dedicada, proativa e responsável</li>
@@ -139,7 +139,7 @@
     <img class="samambaia e" src="assets/plantas/samambaia.webp" width="741" height="703" alt="" loading="lazy">
     <img class="samambaia d" src="assets/plantas/samambaia.webp" width="741" height="703" alt="" loading="lazy">
     <div class="rodape">
-      <h2 class="emerge">Contato</h2>
+      <h2 data-letras class="emerge">Contato</h2>
       <p class="email emerge"><a href="mailto:rodriguezeduarda@gmail.com">rodriguezeduarda<wbr>@gmail.com</a></p>
       <p class="emerge"><a href="tel:+5512991584192">(12) 99158-4192</a><br>Ubatuba, SP</p>
       <button type="button" class="botao" id="imprimir">Imprimir ou salvar em PDF</button>
@@ -155,7 +155,11 @@
     <button type="button" class="prox" aria-label="Próxima foto">›</button>
   </dialog>
 
+  <button type="button" id="som" aria-pressed="false" hidden><i aria-hidden="true"><b></b><b></b><b></b></i><span>Ligar som</span></button>
+
+  <script src="js/vida.js"></script>
   <script src="js/cena.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/som.js"></script>
 </body>
 </html>

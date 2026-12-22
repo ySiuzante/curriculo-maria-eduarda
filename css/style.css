@@ -102,7 +102,8 @@ h3 { font-size: clamp(1.4rem, 2.1vw, 1.9rem); line-height: 1.22; }
 .fotos button:nth-child(3) { margin-top: 5%; }
 .fotos img { width: 100%; border-radius: 4px; box-shadow: 0 24px 50px #03202b59; transition: transform .6s var(--sai); }
 .fotos span { display: block; margin-top: 14px; font-size: 1rem; font-weight: 500; }
-@media (hover: hover) { .fotos button:hover img { transform: translateY(-8px); } }
+.fotos button { perspective: 900px; }
+@media (hover: hover) { .fotos button:hover img { transform: translateY(-8px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition-duration: .25s; } }
 
 #visor { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #052430f5; color: var(--espuma); }
 #visor[open] { display: grid; place-items: center; align-content: center; gap: 14px; }
@@ -162,6 +163,30 @@ footer { position: relative; z-index: 2; overflow: clip; padding: 9vh var(--marg
 .js:not(.calmo) .emerge.visto { opacity: 1; transform: none; }
 .calmo .fita .faixa, .calmo .fotos img { transition: none; }
 
+/* o mergulho dura cerca de 2 s; o texto espera a água cobrir a tela */
+.mergulha:not(.calmo) .abertura .palavra span { animation-delay: calc(var(--n) * 45ms + 1.35s); }
+.mergulha:not(.calmo) nav { animation: surgir 1s var(--sai) 2s both; }
+.mergulha:not(.calmo) .sobrenome { animation-delay: 1.95s; }
+.mergulha:not(.calmo) .resumo { animation-delay: 2.1s; }
+.mergulha:not(.calmo) .contatos { animation-delay: 2.25s; }
+@keyframes chegar { from { opacity: 0; transform: translateX(6%) scale(1.04); } to { opacity: 1; transform: none; } }
+.mergulha:not(.calmo) .retrato { animation: chegar 1.8s var(--sai) .3s both; }
+/* títulos: as letras sobem como bolhas quando a seção aparece */
+.js:not(.calmo) h2.emerge { opacity: 1; transform: none; }
+.js:not(.calmo) h2.emerge .palavra span { animation: none; opacity: 0; }
+.js:not(.calmo) h2.emerge.visto .palavra span { animation: boiar 1.1s var(--sai) calc(var(--n) * 28ms) both; }
+
+/* ---------- som ---------- */
+#som { position: fixed; z-index: 10; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 18px; border: 0; border-radius: 23px; background: #06252fd9; color: var(--espuma); font-size: 1rem; font-weight: 500; cursor: pointer; }
+#som[hidden] { display: none; }
+#som:hover { background: #06252f; }
+#som i { display: flex; align-items: center; gap: 3px; height: 18px; }
+#som b { width: 3px; height: 5px; border-radius: 2px; background: var(--fita); }
+#som[aria-pressed="true"] b { height: 16px; }
+@keyframes barra { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+html:not(.calmo) #som[aria-pressed="true"] b { animation: barra .7s ease-in-out infinite alternate; }
+#som b:nth-child(2) { animation-delay: -.3s !important; } #som b:nth-child(3) { animation-delay: -.55s !important; }
+
 /* ---------- celular ---------- */
 @media (max-width: 799px) {
   body { font-size: 1.0625rem; }
@@ -195,14 +220,15 @@ footer { position: relative; z-index: 2; overflow: clip; padding: 9vh var(--marg
   .kokedama { height: 590px; }
   .pendulo { scale: .74; }
   .samambaia { bottom: -30px; opacity: .8; }
-  .credito { margin-top: 130px; }
+  .credito { margin-top: 130px; margin-bottom: 56px; }
 }
 
 /* ---------- impressão: currículo de uma página ---------- */
 @media print {
   @page { margin: 13mm 16mm; }
   html, body { background: #fff; color: #000; font-size: 10pt; line-height: 1.4; }
-  #fundo, #tartarugas, .orla, .kokedama, .samambaia, .beira, #fotos, nav, .fita, .legenda-fita, #imprimir, .credito, #contato, .pular, dialog { display: none !important; }
+  #fundo, #tartarugas, .orla, .kokedama, .samambaia, .beira, #fotos, nav, #som, .fita, .legenda-fita, #imprimir, .credito, #contato, .pular, dialog { display: none !important; }
+  * { animation: none !important; }
   .js .emerge, .js .palavra span, .js .sobrenome, .js .resumo, .js .contatos { opacity: 1 !important; transform: none !important; animation: none !important; }
   .abertura, .bloco, .dupla, .praia { display: block; min-height: 0; padding: 0; margin: 0 0 9pt; color: #000; text-align: left; }
   .retrato { position: static; float: right; width: 32mm; margin: 0 0 6mm 8mm; }

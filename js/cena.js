@@ -53,7 +53,7 @@
   var fundo = programa(gf,
     'void main(){ vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2); gl_Position=vec4(p*2.-1.,0,1); }',
     [
-      'uniform vec2 uTela; uniform float uEsc,uT,uRolagem,uCosta,uMata,uTopo;',
+      'uniform vec2 uTela; uniform float uEsc,uT,uRolagem,uCosta,uMata,uMerg; uniform vec4 uOnda[8];',
       'out vec4 cor;', RUIDO,
       'vec3 fundoMar(vec2 q){',
       '  float y=q.y+uRolagem; float praCosta=uCosta-q.y;',
@@ -88,7 +88,13 @@
       '      float disco=smoothstep(R,R-.035-.03*k,d)*(.65+.35*smoothstep(R*.4,R,d)); c+=mix(vec3(.16,.27,.10),vec3(.34,.36,.12),h1(id+6.))*disco*grupo*(.42-.09*k)*(.75+.25*sin(uT*.7+a*30.)); } }',
       '  c+=(grao(vec2(q.x,mod(y,977.)))-.5)*.014; return c; }',
       'void main(){',
-      '  vec2 q=vec2(gl_FragCoord.x,0.)/uEsc; q.y=uTela.y-gl_FragCoord.y/uEsc; float y=q.y+uRolagem;',
+      '  vec2 q=vec2(gl_FragCoord.x,0.)/uEsc; q.y=uTela.y-gl_FragCoord.y/uEsc;',
+      // mergulho: a linha d'água sobe pela tela
+      '  if(uMerg>.5){ float l=uMerg+sin(q.x/150.+uT*2.6)*20.+sin(q.x/61.-uT*3.4)*8.+(ru(vec2(q.x/28.,uT*3.))-.5)*14.; float d=l-q.y;',
+      '    if(d>0.){ vec3 ceu=mix(vec3(.55,.80,.85),vec3(.95,.97,.965),clamp(d/uTela.y*1.5,0.,1.)); ceu=mix(ceu,vec3(1),smoothstep(9.,0.,d)*.9); cor=vec4(ceu,1); return; } q.y-=uMerg; }',
+      // ondulações do ponteiro
+      '  float brilho=0.; for(int i=0;i<8;i++){ vec4 o=uOnda[i]; if(o.w<=0.) continue; vec2 v=q-vec2(o.x,o.y-uRolagem); float d=length(v)+.001,R=o.z*230.; float w=sin((d-R)/11.)*exp(-abs(d-R)/30.)*exp(-o.z*1.9)*o.w; q+=v/d*w*11.; brilho+=w; }',
+      '  float y=q.y+uRolagem;',
       '  float curva=sin(q.x/330.+1.)*34.+(ru(vec2(q.x/120.,3.))-.5)*50.;',
       '  float vai=sin(uT*.52)*.5+.5; float f=q.y-uCosta-curva-(vai*70.-20.)-(ru(vec2(q.x/85.,uT*.16))-.5)*46.;',
       '  float seco=q.y-uCosta-curva-60.; vec3 c;',
@@ -105,7 +111,7 @@
       '  } else { c=areia(q,y); float molhado=smoothstep(150.,-10.,seco);',
       '    c=mix(c,c*vec3(.66,.70,.72)+vec3(.0,.02,.03),molhado); c*=1.-.28*smoothstep(16.,0.,f);',
       '    float m=q.y-uMata+(ru(vec2(q.x/70.,1.))-.5)*30.; if(m>-40.) c=mix(c*(1.-.35*smoothstep(-40.,0.,m)),mata(q,y),smoothstep(-14.,14.,m)); }',
-      '  cor=vec4(c,1); }'
+      '  if(f<0.) c+=vec3(.10,.17,.15)*max(brilho,-.4); cor=vec4(c,1); }'
     ].join('\n'));
 
   /* ---------- malha da tartaruga (comprimento do casco = 2) ---------- */
@@ -288,7 +294,7 @@
   gt.useProgram(tart.p); gt.uniform1i(tart.u.uCor, 0); gt.uniform1i(tart.u.uAlt, 1);
 
   /* ---------- tamanho e medidas da página ---------- */
-  var qual = 1, lentos = 0, L = 1, A = 1, ALT = 2 * 10 * Math.tan(17.5 * Math.PI / 180), largM = 1, escF = 1;
+  var proj, escT = 1, qual = 1, lentos = 0, L = 1, A = 1, ALT = 2 * 10 * Math.tan(17.5 * Math.PI / 180), largM = 1, escF = 1;
   var faixa = document.getElementById('orla'), mataEl = document.getElementById('producoes'), rastros = document.getElementById('rastros');
   var costa = 0, mataY = 0, faixaAlt = 1;
   function medir() {
@@ -299,7 +305,8 @@
       cFundo.width = Math.round(L * escF); cFundo.height = Math.round(A * escF);
       cTart.width = Math.round(L * dpr); cTart.height = Math.round(A * dpr);
       var f = 1 / Math.tan(17.5 * Math.PI / 180), n = 1, d = 40;
-      gt.uniformMatrix4fv(tart.u.uProj, false, [f * A / L, 0, 0, 0, 0, f, 0, 0, 0, 0, (d + n) / (n - d), -1, 0, 0, 2 * d * n / (n - d), 0]);
+      proj = [f * A / L, 0, 0, 0, 0, f, 0, 0, 0, 0, (d + n) / (n - d), -1, 0, 0, 2 * d * n / (n - d), 0]; escT = dpr;
+      gt.useProgram(tart.p); gt.uniformMatrix4fv(tart.u.uProj, false, proj);
     }
     var y = scrollY, q = faixa.getBoundingClientRect();
     costa = q.top + y + q.height * .30; faixaAlt = q.height;
@@ -349,7 +356,7 @@
     var c = Math.cos(this.fase), arfa = .07 * c, f = norm([this.dir[0], this.dir[1] + arfa, this.dir[2]]);
     var cima = norm([-this.curva * f[2] * .5, .62, .78]);
     var R = rotacao(f, cima), y = this.pos[1] - Math.sin(this.fase) * .05 * this.tam;
-    pintar(R, [this.pos[0], y, this.pos[2]], this.tam * esc, this.fase, 1, this.curva, 0, 0, this.longe ? lim(this.longe / 11, .3, .88) : .06, alfa);
+    var pr = 1 - this.pos[2] * .12; pintar(R, [this.pos[0] - camX * .5 / pr, y + camY * .35 / pr, this.pos[2]], this.tam * esc, this.fase, 1, this.curva, 0, 0, this.longe ? lim(this.longe / 11, .3, .88) : .06, alfa);
   };
   function pintar(R, p, tam, fase, amp, curva, andar, filhote, nevoa, alfa) {
     var u = tart.u;
@@ -365,14 +372,30 @@
     new Nadadora({ longe: 11, tam: 1, vel: .45, fase: 5, pos: [largM * .5, -ALT * .5, -11], dir: [-1, .2, 0] })
   ];
 
-  // a tartaruga vai na direção do ponteiro quando ele se move
-  if (!calmo && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    var ux = -999, uy = -999;
+  /* ---------- bichos, ondulações e reação ao ponteiro ---------- */
+  var ondas = [], onda4 = new Float32Array(32), camX = 0, camY = 0, alvoX = 0, alvoY = 0, merg = 0, expira = 4;
+  var vida = !calmo && window.Vida ? window.Vida(gt, programa, {
+    proj: function () { return proj; }, escala: function () { return escT; },
+    medidas: function () { return { L: L, A: A, ALT: ALT, largM: largM, y: scrollY }; },
+    zonas: function () { return { costa: costa, ini: costa + faixaAlt * .22, fim: mataY - 130, mata: mataY + (L < 800 ? 10 : 55), pag: raiz.scrollHeight }; }
+  }) : null;
+  function ondular(x, y, forca) { ondas.unshift({ x: x, y: y + scrollY, t: 0, f: forca }); if (ondas.length > 8) ondas.pop(); }
+  if (vida) {
+    var ux = -999, uy = -999, ox = -999, oy = -999;
     addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      vida.ponteiro(e.clientX, e.clientY); alvoX = e.clientX / L - .5; alvoY = e.clientY / A - .5;
+      if (Math.hypot(e.clientX - ox, e.clientY - oy) > 85) { ox = e.clientX; oy = e.clientY; ondular(ox, oy, .55); }
       if (Math.hypot(e.clientX - ux, e.clientY - uy) < 160) return;
-      ux = e.clientX; uy = e.clientY;
+      ux = e.clientX; uy = e.clientY; // a tartaruga vai na direção do ponteiro
       principal.alvo = [(ux / L * 2 - 1) * largM / 2, (1 - uy / A * 2) * ALT / 2, -.2];
     }, { passive: true });
+    addEventListener('pointerdown', function (e) {
+      if (e.target.closest && e.target.closest('dialog')) return;
+      vida.ponteiro(e.clientX, e.clientY); ondular(e.clientX, e.clientY, 1.3);
+      if (e.clientY + scrollY < costa - 60) { vida.sopro(e.clientX, e.clientY, 16, 14); dispatchEvent(new Event('bolhas')); }
+    }, { passive: true });
+    if (scrollY < 10 && !location.hash) { merg = 1; raiz.classList.add('mergulha'); vida.mergulho(); }
   }
 
   /* ---------- filhotes: saem do ninho e correm para a água ---------- */
@@ -429,14 +452,18 @@
   }
   var ult = 0, rolAnt = scrollY, tempo = 4, quadro = 0;
   function desenhar(dt) {
-    var y = scrollY, topo = faixa.getBoundingClientRect().top, costaTela = costa - y;
-    if (calmo || quadro++ % 2 === 0) {
+    var y = scrollY, topo = faixa.getBoundingClientRect().top, costaTela = costa - y, linha = 0;
+    if (merg > 0) { merg = y > A * .35 ? 0 : Math.max(0, merg - dt / 2.1); linha = A * 1.05 * merg * merg * (3 - 2 * merg); cTart.style.transform = merg ? 'translateY(' + linha.toFixed(1) + 'px)' : ''; }
+    onda4.fill(0); ondas.forEach(function (o, i) { o.t += dt; onda4.set([o.x, o.y, o.t, o.t < 2.4 ? o.f : 0], i * 4); });
+    camX += (alvoX - camX) * Math.min(1, dt * 2); camY += (alvoY - camY) * Math.min(1, dt * 2);
+    if (calmo || merg || quadro++ % 2 === 0) {
       gf.viewport(0, 0, cFundo.width, cFundo.height); gf.useProgram(fundo.p); var u = fundo.u;
       gf.uniform2f(u.uTela, L, A); gf.uniform1f(u.uEsc, escF); gf.uniform1f(u.uT, tempo); gf.uniform1f(u.uRolagem, y);
-      gf.uniform1f(u.uCosta, costaTela); gf.uniform1f(u.uMata, mataY - y);
+      gf.uniform1f(u.uCosta, costaTela); gf.uniform1f(u.uMata, mataY - y); gf.uniform1f(u.uMerg, linha); gf.uniform4fv(u['uOnda[0]'], onda4);
       gf.drawArrays(gf.TRIANGLES, 0, 3);
     }
     gt.viewport(0, 0, cTart.width, cTart.height); gt.clearColor(0, 0, 0, 0); gt.clear(gt.COLOR_BUFFER_BIT | gt.DEPTH_BUFFER_BIT);
+    gt.useProgram(tart.p); gt.bindVertexArray(vao);
     gt.uniform1f(tart.u.uT, tempo); gt.uniform3fv(tart.u.uAgua, corAgua(y + A * .6));
     var alfa = suave(.62, 1.15, costaTela / A), esc = estreita() ? .50 : lim(L / 1440, .72, 1.15) * .92;
     if (alfa > 0) {
@@ -444,11 +471,18 @@
       if (calmo) { principal.pos[1] = -ALT * .36 + y / A * ALT; principal.pos[0] = estreita() ? 0 : largM * .06; principal.desenhar(alfa, esc); }
       else {
         distantes.forEach(function (d) { d.passo(dt, dRol); d.desenhar(alfa, esc); }); gt.clear(gt.DEPTH_BUFFER_BIT);
+        if (vida) { vida.fundo(dt, tempo, dRol, alfa, corAgua(y + A * .6), principal.pos); gt.useProgram(tart.p); gt.bindVertexArray(vao); gt.clear(gt.DEPTH_BUFFER_BIT); }
         principal.passo(dt, dRol); principal.desenhar(alfa, esc);
+        expira -= dt; if (vida && expira < 0) { // a tartaruga solta o ar
+          expira = 5 + Math.random() * 5; var p = principal.pos, d = principal.dir, k = 10 / (10 - p[2]), cab = 1.5 * esc;
+          vida.sopro(((p[0] + d[0] * cab) * k / largM + .5) * L, (.5 - (p[1] + d[1] * cab) * k / ALT) * A, 9, 5);
+        }
       }
     }
+    if (vida && alfa <= 0) vida.fundo(dt, tempo, 0, 0);
     rolAnt = y;
     if (topo < A && topo + faixaAlt > 0) { gt.clear(gt.DEPTH_BUFFER_BIT); if (calmo) desenharFilhotes(topo, .3); else andarFilhotes(dt, tempo, topo); }
+    if (vida) vida.frente(dt, alfa);
   }
   function laco(agora) {
     var bruto = agora - ult, dt = Math.min(bruto / 1000, .05); ult = agora; tempo += dt;

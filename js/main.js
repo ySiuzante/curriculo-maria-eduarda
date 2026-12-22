@@ -17,6 +17,17 @@
     });
   });
 
+  /* fotos: flutuam em alturas diferentes com a rolagem e inclinam com o ponteiro */
+  if (!calmo && matchMedia('(min-width: 800px)').matches) {
+    var fotos = $$('.fotos button'), pedido = false;
+    var flutuar = function () { pedido = false; fotos.forEach(function (b, i) { var q = b.getBoundingClientRect(); if (q.top > innerHeight * 1.5 || q.bottom < -innerHeight * .5) return; b._d = (q.top - (b._d || 0) + q.height / 2 - innerHeight / 2) * [.03, -.07, .10][i % 3]; b.style.translate = '0 ' + b._d.toFixed(1) + 'px'; }); };
+    addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(flutuar); } }, { passive: true });
+    fotos.forEach(function (b) {
+      b.addEventListener('pointermove', function (e) { var q = b.getBoundingClientRect(), x = (e.clientX - q.left) / q.width - .5, y = (e.clientY - q.top) / q.height - .5; b.style.setProperty('--ry', (x * 13).toFixed(2) + 'deg'); b.style.setProperty('--rx', (-y * 9).toFixed(2) + 'deg'); });
+      b.addEventListener('pointerleave', function () { b.style.removeProperty('--rx'); b.style.removeProperty('--ry'); });
+    });
+  }
+
   /* fita: 1 cm = 1 hora, as duas na mesma escala */
   var MAX = 162;
   $$('.fita').forEach(function (f) {
