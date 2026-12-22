@@ -33,11 +33,11 @@ button { font: inherit; }
 #fundo, #tartarugas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #fundo { z-index: -1; }
 #tartarugas { z-index: 1; }
-.sem-gl #fundo, .sem-gl #tartarugas, .sem-gl #rastros { display: none; }
-.sem-gl .mar, .sem-gl .abertura { background: var(--agua); }
-.sem-gl .praia, .sem-gl .orla { background: var(--areia); }
-.sem-gl .orla { height: 24vh; }
-.sem-gl .mata { background: var(--mata); }
+.sem-gl #fundo, .sem-gl #tartarugas, .sem-gl #rastros, html:not(.js) canvas { display: none; }
+.sem-gl .mar, .sem-gl .abertura, html:not(.js) .mar, html:not(.js) .abertura { background: var(--agua); }
+.sem-gl .praia, .sem-gl .orla, html:not(.js) .praia, html:not(.js) .orla { background: var(--areia); }
+.sem-gl .orla, html:not(.js) .orla { height: 24vh; }
+.sem-gl .mata, html:not(.js) .mata { background: var(--mata); }
 
 /* ---------- abertura ---------- */
 .abertura { min-height: 100svh; display: grid; align-items: center; padding: 0 var(--margem); }
@@ -46,6 +46,8 @@ button { font: inherit; }
 .abertura-texto { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; min-height: 100svh; width: min(100% - 39vw, 700px); padding: 26px 0; }
 nav { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-bottom: auto; font-size: 1rem; font-weight: 500; }
 nav a { padding: 8px 0; text-decoration: none; text-shadow: 0 0 10px #0a3b4c, 0 1px 3px #0a3b4c; }
+.com-gl :is(.resumo, .fone, .sobrenome) { text-shadow: 0 0 5px rgba(6, 44, 58, .9), 0 0 16px rgba(6, 44, 58, .75); } /* peixes e bolhas passam atrás */
+.com-gl nav a { color: #04202b; font-weight: 600; text-shadow: 0 0 12px rgba(178, 255, 240, .75); } /* contra a luz da superfície */
 nav a:hover { text-decoration: underline; text-decoration-color: var(--fita); text-decoration-thickness: 3px; }
 h1 { line-height: .98; letter-spacing: -.015em; }
 .nome, .sobrenome { display: block; }
@@ -94,14 +96,74 @@ h3 { font-size: clamp(1.4rem, 2.1vw, 1.9rem); line-height: 1.22; }
 .js .fita.visto b { opacity: 1; }
 .legenda-fita { margin-top: 26px; font-size: 1rem; }
 
+/* ---------- práticas: texto ao lado de cada foto ---------- */
+.texto { position: relative; z-index: 2; }
+.texto h3 { margin-top: 26px; }
+.texto p { max-width: 29em; margin-top: 12px; font-size: 1.2rem; }
+.texto h2 + p { margin-top: 20px; }
+.dica { position: relative; z-index: 2; font-size: 1rem; font-weight: 500; }
+html:not(.js) .dica, .calmo .dica, .sem-gl .dica, html:not(.js) .legenda-fita { display: none; }
+
+/* epibiontes: a bolha amplia as cracas da foto */
+.epibiontes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(40px, 8vw, 140px); align-items: center; padding: clamp(30px, 7vh, 90px) var(--margem) clamp(110px, 20vh, 220px) 0; }
+.foto-epi { position: relative; z-index: 2; order: -1; width: min(100%, 80svh); }
+.foto-epi [data-foto] { position: relative; width: 100%; }
+.foto-epi [data-foto] > img { width: 100%; border-radius: 0 30% 0 0 / 0 22.5% 0 0; }
+.lente { --d: clamp(150px, 16vw, 236px); position: absolute; left: calc(var(--d) / -2); top: calc(var(--d) / -2); width: var(--d); height: var(--d); overflow: hidden; border-radius: 50%; pointer-events: none; box-shadow: 0 20px 44px #021c26a6; will-change: transform; }
+.lente img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform; }
+.lente::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 24%, #ffffffc9 0 3%, #ffffff47 8%, transparent 16%), radial-gradient(circle at 72% 80%, #d6fff64d, transparent 24%), radial-gradient(circle, transparent 57%, #bff5ec38 66%, #eafffaa6 71%); box-shadow: inset 0 0 26px #d8fff48c, inset 0 0 0 2px #f2fffbcc; }
+
+/* biometria: a tartaruga para na mesa e os passos trocam com a rolagem */
+.biometria { height: 430vh; }
+.palco { position: sticky; z-index: 2; top: 0; display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 3vw; align-items: center; height: 100vh; height: 100svh; padding: 0 var(--margem); overflow: clip; }
+.mesa { position: relative; grid-area: 1 / 2; height: 88vh; height: 88svh; }
+.passos { grid-area: 1 / 1; display: grid; align-items: center; }
+.passo { grid-area: 1 / 1; opacity: 0; transition: opacity .35s; pointer-events: none; }
+.passo.ativo { opacity: 1; pointer-events: auto; transition: opacity .6s .15s; }
+.passo p { max-width: 25em; margin-top: 22px; font-size: 1.25rem; line-height: 1.5; }
+.passo .fonte { margin-top: 16px; font-size: 1rem; }
+.sigla { line-height: 1; }
+.sigla > [aria-hidden] { display: block; white-space: nowrap; }
+.sigla b { display: inline-block; font-weight: 400; font-size: clamp(4rem, 8.4vw, 8.2rem); line-height: .9; }
+.sigla i { display: inline-block; margin-left: .06em; font-style: normal; font-size: clamp(1.55rem, 2.9vw, 2.8rem); }
+.ponto { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .4s; }
+.ponto.visivel { opacity: 1; }
+.ponto::before { content: ""; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--fita); box-shadow: 0 0 0 3px #06252f; }
+.ponto i { position: absolute; left: 0; top: -1px; height: 2px; background: var(--fita); transform-origin: 0 50%; }
+.ponto b { position: absolute; left: 0; top: 0; padding: 5px 12px; border-radius: 6px; background: #06252f; font-weight: 600; font-size: 1rem; line-height: 1.4; white-space: nowrap; }
+.so-sem-gl { display: none; }
+.calmo .biometria, .sem-gl .biometria, html:not(.js) .biometria { height: auto; }
+.calmo .palco, .sem-gl .palco, html:not(.js) .palco { position: relative; height: auto; padding-block: 90px; }
+.calmo .passos, .sem-gl .passos, html:not(.js) .passos { gap: 56px; }
+.calmo .passo, .sem-gl .passo, html:not(.js) .passo { grid-area: auto; opacity: 1; pointer-events: auto; }
+.sem-gl .mesa, html:not(.js) .mesa { height: auto; }
+.sem-gl .so-sem-gl, html:not(.js) .so-sem-gl { display: block; width: 100%; border-radius: 4px; }
+.sem-gl .ponto, html:not(.js) .ponto { display: none; }
+.js:not(.calmo):not(.sem-gl) .sigla b { transition: transform .8s var(--sai); }
+.js:not(.calmo):not(.sem-gl) .sigla i { transition: clip-path .8s var(--sai), transform .8s var(--sai); }
+.js:not(.calmo):not(.sem-gl) .passo:not(.ativo) .sigla b { transform: translateY(.25em) rotate(-8deg); }
+.js:not(.calmo):not(.sem-gl) .passo:not(.ativo) .sigla i { clip-path: inset(-20% 100% -30% 0); transform: translateX(-.5em); }
+.js:not(.calmo):not(.sem-gl) .passo.ativo .sigla i { clip-path: inset(-20% -5% -30% 0); }
+.sigla > :nth-child(3) :is(b, i) { transition-delay: .12s !important; } .sigla > :nth-child(4) :is(b, i) { transition-delay: .24s !important; }
+
+/* manejo alimentar: a água do tanque é a mesma do mar da página, e os peixes passam por ela */
+.manejo { padding: clamp(30px, 6vh, 80px) 0 clamp(60px, 12vh, 140px); }
+.manejo .texto { position: absolute; left: var(--margem); top: clamp(80px, 17vh, 190px); width: min(42vw, 33em); }
+.manejo .imagem { position: relative; width: min(86vw, 1380px); margin-left: auto; }
+.manejo .imagem img { width: 100%; }
+.manejo .imagem .frente { position: absolute; z-index: 2; inset: 0; pointer-events: none; clip-path: polygon(46% 0, 100% 0, 100% 66.4%, 91% 63%, 83.3% 60.2%, 76% 57.6%, 71.3% 56.8%, 71.6% 61%, 70.6% 63.6%, 67.8% 63.8%, 66.8% 61%, 66.5% 56.6%, 60% 57%, 47.4% 57.3%, 44% 56%); }
+.manejo [data-foto] { position: absolute; z-index: 3; left: 57%; right: 0; top: 3%; height: 53%; }
+.manejo .dica { position: absolute; left: var(--margem); bottom: clamp(40px, 9vh, 110px); }
+.anel { position: absolute; left: 69.2%; top: 62.5%; width: 30%; height: 11%; margin: -5.5% 0 0 -15%; border: 2px solid #dffffa; border-radius: 50%; opacity: 0; }
+
 /* ---------- fotos ---------- */
 #fotos { z-index: 2; padding: 0 var(--margem) clamp(140px, 26vh, 260px); }
 .fotos { display: grid; grid-template-columns: 1.12fr 1fr .88fr; gap: clamp(16px, 2.4vw, 36px); align-items: start; margin-top: 40px; }
-.fotos button { padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: zoom-in; }
+[data-foto] { display: block; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: zoom-in; }
 .fotos button:nth-child(2) { margin-top: 15%; }
 .fotos button:nth-child(3) { margin-top: 5%; }
 .fotos img { width: 100%; border-radius: 4px; box-shadow: 0 24px 50px #03202b59; transition: transform .6s var(--sai); }
-.fotos span { display: block; margin-top: 14px; font-size: 1rem; font-weight: 500; }
+.fotos .legenda { display: block; margin-top: 14px; font-size: 1rem; font-weight: 500; }
 .fotos button { perspective: 900px; }
 @media (hover: hover) { .fotos button:hover img { transform: translateY(-8px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition-duration: .25s; } }
 
@@ -116,7 +178,21 @@ h3 { font-size: clamp(1.4rem, 2.1vw, 1.9rem); line-height: 1.22; }
 /* ---------- orla e areia ---------- */
 .orla { height: 105vh; }
 #rastros { position: absolute; inset: 0; width: 100%; height: 100%; }
-.praia { color: var(--tinta); display: grid; grid-template-columns: 1fr 1.7fr; gap: clamp(32px, 6vw, 100px); padding-top: 40px; padding-bottom: clamp(180px, 34vh, 340px); }
+.praia { color: var(--tinta); }
+/* educação ambiental: papel pardo estendido na areia, com a foto recortada por cima */
+.oficina { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) min(56vw, 940px); grid-template-rows: auto minmax(330px, 1fr); padding-bottom: clamp(50px, 10vh, 110px); }
+.oficina .texto { grid-area: 1 / 1; padding: clamp(30px, 8vh, 100px) 0 36px var(--margem); }
+.oficina .imagem { position: relative; z-index: 2; grid-area: 1 / 2 / 3 / 3; align-self: center; pointer-events: none; }
+.oficina .imagem img { width: 100%; filter: drop-shadow(0 14px 18px #4a352066); }
+.oficina [data-foto] { width: 100%; pointer-events: auto; clip-path: polygon(42% 0, 100% 0, 100% 100%, 0 100%, 0 46%, 42% 46%); }
+.papel { position: relative; grid-area: 2 / 1 / 3 / 3; margin: 0 24vw 0 clamp(16px, 4.4vw, 70px); transform: rotate(-2.2deg); }
+.papel canvas { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 10px 12px #4a352059); }
+#carimbar { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; color: #33200f; cursor: pointer; font-weight: 500; }
+#carimbar span { position: absolute; left: clamp(18px, 3vw, 44px); bottom: clamp(14px, 2.4vh, 26px); text-align: left; }
+html:not(.js) .papel { display: none; }
+.carimbo { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.papel:hover .carimbo.pronto { opacity: .34; }
+.empregos-bloco { display: grid; grid-template-columns: 1fr 1.7fr; gap: clamp(32px, 6vw, 100px); padding-top: 40px; padding-bottom: clamp(180px, 34vh, 340px); }
 .empregos { display: grid; gap: 52px; max-width: 40em; }
 .onde { margin-top: 4px; font-weight: 600; }
 .empregos p + p { margin-top: 10px; }
@@ -135,6 +211,14 @@ h3 { font-size: clamp(1.4rem, 2.1vw, 1.9rem); line-height: 1.22; }
 .folha.a { transform: rotate(-52deg) scale(.86); filter: brightness(.72); }
 .folha.b { transform: rotate(50deg) scale(.9); filter: brightness(.82); }
 .folha.c { transform: rotate(-6deg) scale(.96); }
+/* jabuti: a terra da foto segue pela página */
+.jabuti { position: relative; padding: clamp(10px, 4vh, 60px) 0 clamp(40px, 8vh, 100px); overflow-x: clip; }
+.jabuti .texto { position: absolute; left: var(--margem); top: 24%; width: min(39vw, 31em); }
+.jabuti .imagem { position: relative; width: min(47vw, 92svh, 860px); min-width: 420px; margin-left: auto; }
+.jabuti [data-foto] { position: relative; width: 100%; }
+.jabuti [data-foto] img { width: 100%; }
+.chao { position: absolute; right: 100%; bottom: 0; width: 100%; max-width: none; }
+.jabuti .dica { position: absolute; left: var(--margem); bottom: clamp(16px, 4vh, 50px); max-width: min(39vw, 31em); }
 #habilidades { display: grid; grid-template-columns: 1fr 1.7fr; gap: 32px clamp(32px, 6vw, 100px); }
 .habilidades { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; font: 400 clamp(1.4rem, 2.6vw, 2.3rem)/1.3 var(--titulo); }
 
@@ -162,6 +246,9 @@ footer { position: relative; z-index: 2; overflow: clip; padding: 9vh var(--marg
 .js:not(.calmo) .emerge { opacity: 0; transform: translateY(30px); transition: opacity .9s, transform 1.1s var(--sai); }
 .js:not(.calmo) .emerge.visto { opacity: 1; transform: none; }
 .calmo .fita .faixa, .calmo .fotos img { transition: none; }
+@keyframes anel { from { opacity: .75; transform: scale(.12); } to { opacity: 0; transform: none; } }
+.js:not(.calmo) .anel { animation: anel 5.4s cubic-bezier(.2, .6, .4, 1) infinite; }
+.js:not(.calmo) .anel:nth-of-type(2) { animation-delay: 1.8s; } .js:not(.calmo) .anel:nth-of-type(3) { animation-delay: 3.6s; }
 
 /* o mergulho dura cerca de 2 s; o texto espera a água cobrir a tela */
 .mergulha:not(.calmo) .abertura .palavra span { animation-delay: calc(var(--n) * 45ms + 1.35s); }
@@ -178,7 +265,8 @@ footer { position: relative; z-index: 2; overflow: clip; padding: 9vh var(--marg
 
 /* ---------- som ---------- */
 #som { position: fixed; z-index: 10; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 18px; border: 0; border-radius: 23px; background: #06252fd9; color: var(--espuma); font-size: 1rem; font-weight: 500; cursor: pointer; }
-#som[hidden] { display: none; }
+#som[hidden], #som svg { display: none; }
+#som[aria-pressed="true"] .mudo, #som:not([aria-pressed="true"]) .ondas { display: none; }
 #som:hover { background: #06252f; }
 #som i { display: flex; align-items: center; gap: 3px; height: 18px; }
 #som b { width: 3px; height: 5px; border-radius: 2px; background: var(--fita); }
@@ -192,7 +280,10 @@ html:not(.calmo) #som[aria-pressed="true"] b { animation: barra .7s ease-in-out 
   body { font-size: 1.0625rem; }
   .abertura { display: block; min-height: 0; padding-bottom: 40px; text-align: center; }
   .retrato { position: relative; width: auto; margin: 0 calc(var(--margem) * -1); }
-  .retrato img { aspect-ratio: 1 / 1.08; object-fit: cover; object-position: 50% 82%; border-radius: 0 0 50% 50% / 0 0 9% 9%; }
+  .retrato img { aspect-ratio: 1 / .96; object-fit: cover; object-position: 50% 71%; border-radius: 0 0 50% 50% / 0 0 9% 9%; }
+  .calmo.com-gl .abertura { padding-bottom: 210px; } /* lugar da tartaruga parada, sem ficar atrás do texto */
+  #som { justify-content: center; width: 48px; min-height: 48px; padding: 0; border-radius: 50%; } #som i { display: none; } #som svg { display: block; color: var(--fita); }
+  #som span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .abertura-texto { display: block; min-height: 0; width: auto; padding: 28px 0 0; }
   nav { display: none; }
   .nome { font-size: clamp(2.7rem, 13.4vw, 5rem); }
@@ -201,7 +292,7 @@ html:not(.calmo) #som[aria-pressed="true"] b { animation: barra .7s ease-in-out 
   .contatos { flex-direction: column; gap: 6px; margin: 26px 0 0; padding: 0; }
   .botao { padding-inline: 20px; }
   .bloco { padding-block: 96px; }
-  .dupla, .praia, #habilidades { grid-template-columns: 1fr; }
+  .dupla, .empregos-bloco, #habilidades { grid-template-columns: 1fr; }
   .formacao { padding-top: 0; }
   .fita { height: 46px; }
   .faixa { font-size: .8rem; }
@@ -215,31 +306,71 @@ html:not(.calmo) #som[aria-pressed="true"] b { animation: barra .7s ease-in-out 
   .fotos button { flex: 0 0 78%; scroll-snap-align: center; margin-top: 0 !important; }
   #visor .ant, #visor .prox { top: auto; bottom: 16px; }
   .orla { height: 88vh; }
-  .praia { padding-top: 20px; padding-bottom: 220px; }
+  .empregos-bloco { padding-top: 20px; padding-bottom: 220px; }
+  .texto p { font-size: 1.0625rem; }
+  .epibiontes { display: block; padding: 20px 0 110px; }
+  .epibiontes .texto { padding: 0 var(--margem) 34px; }
+  .foto-epi { width: 100%; }
+  .biometria { height: 400vh; }
+  .palco { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 0; padding: 0; }
+  .mesa { grid-area: 1 / 1; height: 100%; }
+  .passos { grid-area: 2 / 1; align-items: start; min-height: 300px; padding: 4px var(--margem) 74px; }
+  .passo p { margin-top: 12px; font-size: 1.0625rem; }
+  .passo .fonte { margin-top: 10px; font-size: .9375rem; }
+  .sigla > [aria-hidden] { display: inline-block; margin-right: .18em; }
+  .sigla b { font-size: 2.9rem; } .sigla i { font-size: 1.25rem; margin-left: .02em; }
+  .ponto b { font-size: .9375rem; padding: 4px 9px; }
+  .calmo:not(.sem-gl) .mesa { height: 104vw; } .sem-gl .mesa, html:not(.js) .mesa { padding: 0 var(--margem) 30px; }
+  .manejo { padding-top: 40px; overflow-x: clip; }
+  .manejo .texto { position: relative; left: 0; top: 0; width: auto; padding-inline: var(--margem); }
+  .manejo .imagem { width: 142vw; margin: 6px 0 0 -42vw; }
+  .manejo .dica { bottom: calc(clamp(60px, 12vh, 140px) + 66vw); width: 34vw; }
+  .oficina { display: block; padding-bottom: 60px; }
+  .oficina .texto { padding: 10px var(--margem) 0; }
+  .oficina .imagem { width: 118vw; margin: -10vw 0 0 -18vw; }
+  .papel { height: 370px; margin: 22px 14px 0; }
+  #carimbar span { top: 20px; right: 26px; bottom: auto; line-height: 1.35; text-align: left; }
+  .jabuti { padding-bottom: 80px; }
+  .jabuti .texto { position: relative; left: 0; top: 0; width: auto; padding-inline: var(--margem); }
+  .jabuti .imagem { width: 122vw; min-width: 0; margin: 10px 0 0 -14vw; }
+  .chao { display: none; }
+  .jabuti .dica { left: 0; right: 0; bottom: 20px; max-width: none; padding-inline: var(--margem); text-align: center; }
   #producoes { grid-template-columns: 1fr; padding-top: 0; gap: 20px; }
   .kokedama { height: 590px; }
   .pendulo { scale: .74; }
   .samambaia { bottom: -30px; opacity: .8; }
-  .credito { margin-top: 130px; margin-bottom: 56px; }
+  html { scroll-padding-bottom: 84px; } /* o foco do teclado não para embaixo do botão de som */
+  .credito { position: relative; margin-top: 130px; margin-bottom: 56px; background: radial-gradient(closest-side, rgba(9, 30, 20, .92) 40%, rgba(9, 30, 20, 0)); }
 }
 
 /* ---------- impressão: currículo de uma página ---------- */
 @media print {
-  @page { margin: 13mm 16mm; }
+  @page { margin: 10mm 16mm; }
+  * { text-shadow: none !important; }
   html, body { background: #fff; color: #000; font-size: 10pt; line-height: 1.4; }
-  #fundo, #tartarugas, .orla, .kokedama, .samambaia, .beira, #fotos, nav, #som, .fita, .legenda-fita, #imprimir, .credito, #contato, .pular, dialog { display: none !important; }
+  #fundo, #tartarugas, .orla, .kokedama, .samambaia, .beira, #fotos, .foto-epi, .mesa, .manejo .imagem, .oficina .imagem, .papel, .jabuti .imagem, .dica, .fonte, .sigla > [aria-hidden], nav, #som, .fita, .legenda-fita, #imprimir, .credito, #contato, .pular, dialog { display: none !important; }
   * { animation: none !important; }
   .js .emerge, .js .palavra span, .js .sobrenome, .js .resumo, .js .contatos { opacity: 1 !important; transform: none !important; animation: none !important; }
-  .abertura, .bloco, .dupla, .praia { display: block; min-height: 0; padding: 0; margin: 0 0 9pt; color: #000; text-align: left; }
-  .retrato { position: static; float: right; width: 32mm; margin: 0 0 6mm 8mm; }
+  main { display: flex; flex-direction: column; }
+  main > section[id] { display: block !important; position: static; width: auto; height: auto !important; min-height: 0; overflow: visible; margin: 0 0 6pt; padding: 0 !important; color: #000; text-align: left; }
+  main > .abertura[id] { position: relative; min-height: 33mm; }
+  .retrato { position: absolute; top: 0; right: 0; width: 24mm; margin: 0; }
   .retrato img { aspect-ratio: auto; border-radius: 0; }
-  .abertura-texto { display: block; min-height: 0; width: auto; padding: 0; }
-  .nome, .sobrenome { display: inline; font-size: 21pt; }
+  .abertura-texto { display: block; min-height: 0; width: auto; padding: 0 32mm 0 0; }
+  .nome, .sobrenome { display: inline; font-size: 20pt; }
   .botao { background: none; padding: 0; min-height: 0; color: #000; font-weight: 400; }
-  .resumo, .objetivo p, .objetivo .grande, .formacao p, .producao p, .curso p, .onde, .empregos p + p { max-width: none; font-size: 10pt; line-height: 1.4; margin: 2pt 0 0; }
-  .curso h3 { max-width: none; } .formacao h3 { font-size: 10.5pt !important; }
+  .resumo, main p { max-width: none !important; margin: 2pt 0 0 !important; font-size: 10pt !important; line-height: 1.36 !important; }
   .contatos { display: block; margin-top: 4pt; } .contatos a { margin-right: 14pt; }
-  h2 { font-size: 14pt !important; margin: 0 0 4pt; } h3 { font-size: 11pt !important; margin-top: 4pt !important; }
-  .curso { margin-top: 4pt; } .formacao { margin-top: 9pt; padding: 0; } .empregos { display: block; } .empregos article { margin-bottom: 5pt; }
-  #habilidades { display: block; } .habilidades { display: block; margin: 0; padding-left: 14pt; list-style: disc; font: 400 10pt/1.4 var(--texto); } .habilidades li { margin: 0 !important; }
+  h2 { font-size: 14pt !important; margin: 0 0 3pt; } h3 { max-width: none !important; font-size: 11pt !important; margin-top: 4pt !important; } .formacao h3 { font-size: 10.5pt !important; }
+  .texto, .producao { position: static !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  .curso { margin: 3pt 0 0 !important; } .formacao { margin-top: 7pt; padding: 0; } .empregos { display: block; } .empregos article { margin: 0 0 2pt; }
+  .empregos h3, .onde { display: inline; } .empregos h3::after { content: ", "; }
+  /* práticas: no papel viram uma lista corrida, e as explicações da cena 3D ficam só na tela */
+  main > :is(#praticas, #biometria, #manejo, #jabuti) { margin-bottom: 3pt !important; } #jabuti { order: 1; } #educacao { order: 2; } #experiencia { order: 3; } #producoes { order: 4; } #habilidades { order: 5; margin: 0; }
+  .passo p, .jabuti h2 { display: none; } .palco, .passos { display: block !important; position: static !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; } .passo { display: inline; opacity: 1 !important; } .passo:nth-child(3) { display: none !important; } /* no papel, só o que ela pratica: CCC */
+  .epibiontes h3, .passo :is(h2, h3), .manejo h2, .oficina h2, .jabuti h3, .producao h3 { display: inline; font: 600 10pt/1.4 var(--texto) !important; } .passo h3 { font-weight: 400 !important; }
+  :is(.epibiontes h3, .passo h2, .sigla .so-leitor, .manejo h2, .oficina h2, .jabuti h3, .producao h3)::after { content: ". "; }
+  :is(.epibiontes, .manejo, .oficina, .jabuti, .producao) p { display: inline; }
+  .sigla .so-leitor { position: static; width: auto; height: auto; clip-path: none; white-space: normal; }
+  .habilidades { display: block; columns: 2; margin: 0 !important; padding: 0 0 0 14pt !important; list-style: disc; font: 400 10pt/1.36 var(--texto) !important; } .habilidades li { margin: 0 !important; }
 }

@@ -95,8 +95,8 @@
   /* visor de fotos */
   var visor = $('#visor'), botoes = $$('[data-foto]'), atual = 0;
   function mostrar(i) {
-    atual = (i + botoes.length) % botoes.length; var im = $('img', botoes[atual]);
-    $('img', visor).src = im.getAttribute('src'); $('img', visor).alt = im.alt; $('p', visor).textContent = $('span', botoes[atual]).textContent;
+    atual = (i + botoes.length) % botoes.length; var b = botoes[atual], im = $('img', b) || $('img', b.parentNode), leg = $('.legenda', b), p = $('p', visor);
+    $('img', visor).src = im.getAttribute('src'); $('img', visor).alt = im.alt; p.textContent = ''; Array.prototype.forEach.call(leg.childNodes, function (n) { p.append(n.cloneNode(true)); }); // mantém o itálico dos nomes científicos
   }
   botoes.forEach(function (b, i) { b.addEventListener('click', function () { mostrar(i); visor.showModal(); }); });
   $('.fechar', visor).addEventListener('click', function () { visor.close(); });

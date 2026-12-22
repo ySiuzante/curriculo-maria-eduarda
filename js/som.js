@@ -46,4 +46,5 @@
   bot.addEventListener('click', function () { trocar(!ligado); });
   document.addEventListener('visibilitychange', function () { if (ac && ligado) { if (document.hidden) ac.suspend(); else ac.resume(); } });
   addEventListener('bolhas', function () { if (ligado) borbulha(); });
+  addEventListener('carimbo', function () { if (ligado) { tom(170, 62, .13, .34, geral, 'sine'); tom(900, 240, .035, .05, geral, 'triangle'); } });
 })();

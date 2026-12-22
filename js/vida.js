@@ -129,6 +129,7 @@ window.Vida = function (gl, programa, c) {
   ].join('\n'), [
     'in float vA,vT; out vec4 cor; void main(){ vec2 p=gl_PointCoord*2.-1.; float d=length(p); if(d>1.) discard;',
     '  if(vT<.5){ float b=smoothstep(.62,.95,d)*smoothstep(1.,.93,d); float l=smoothstep(.30,.05,length(p-vec2(-.36,-.42))); float l2=smoothstep(.55,.0,length(p-vec2(.35,.45)))*.25; float a=(b*.75+l*.95+l2+.05)*vA; cor=vec4(vec3(.80,1.,.96)*a,a*.85); }',
+    '  else if(vT>1.5){ float a=smoothstep(1.,.78,d)*vA; cor=vec4(mix(vec3(.86,.60,.32),vec3(.48,.27,.12),smoothstep(-.7,.8,p.x*.5+p.y))*a,a); }',
     '  else { float g=exp(-d*d*7.)*.55+smoothstep(.16,.04,d); g*=smoothstep(1.,.6,d)*vA; cor=vec4(vec3(.86,.96,.32)*g,g*.55); } }'
   ].join('\n'));
   var pv = gl.createVertexArray(), pb = gl.createBuffer(), pd = new Float32Array(5 * 420), pn = 0;
@@ -146,6 +147,14 @@ window.Vida = function (gl, programa, c) {
   function bolha(x, yPag, r, atraso) { if (bolhas.length < 330) bolhas.push({ x: x, y: yPag, r: r, f: al(0, 6), v: 46 + r * 5 + al(0, 30), esp: atraso || 0, n: al(.6, 1.5) }); }
   function sopro(x, y, n, larg) { for (var i = 0; i < n; i++) bolha(x + al(-larg, larg), y + M.y + al(-8, 8), al(2.5, 9), i * .035); }
 
+  // alimento: afunda devagar; o cardume se junta em volta e come
+  var comida = [], pratos = [], fome = 0;
+  function alimentar(x, y, n, larg) { for (var i = 0; i < n; i++) comida.push({ x: x + al(-1, 1) * (larg || 26), y: y + M.y + al(-10, 10), v: al(15, 30), f: al(0, 6), r: al(2.6, 4.6), t: 0 }); if (comida.length > 60) comida.splice(0, comida.length - 60); }
+  function passoComida(dt, z) {
+    for (var i = comida.length - 1; i >= 0; i--) { var o = comida[i]; o.t += dt; o.f += dt * 1.7; o.y += o.v * dt; o.x += sin(o.f) * 11 * dt; if (o.r < 1.1 || o.t > 15 || o.y > z.costa - 110) { if (o.r < 1.1) bolha(o.x, o.y, al(2, 3.5)); comida.splice(i, 1); } }
+    pratos = comida.filter(function (o) { return o.y - M.y > -40 && o.y - M.y < M.A + 60; }); fome += ((pratos.length ? 1 : 0) - fome) * Math.min(1, dt * 2.2);
+  }
+
   // cardume: cada peixe persegue seu lugar no grupo e desvia do ponteiro e da tartaruga
   var peixes = [], centro = [M.largM * .75, 0, -2.6];
   for (var i = 0; i < (peq ? 34 : 78); i++) {
@@ -155,11 +164,16 @@ window.Vida = function (gl, programa, c) {
   function cardume(dt, dRol, tart) {
     var h = M.largM / 2, k = peq ? .62 : 1;
     centro[0] = sin(t * .21 + 1.7) * h * 1.25; centro[1] = sin(t * .31 + .6) * M.ALT * .26; var gira = t * .35;
-    var r = t - rato.quando < 1.5 ? mundo(rato.x, rato.y, centro[2]) : null;
+    var com = pratos.map(function (o) { return mundo(o.x, o.y - M.y, -.9); });
+    if (com.length) for (var n = 0; n < 2; n++) centro[n] += (com.reduce(function (s, q) { return s + q[n]; }, 0) / com.length - centro[n]) * fome;
+    var r = !com.length && t - rato.quando < 1.5 ? mundo(rato.x, rato.y, centro[2]) : null;
     peixes.forEach(function (f, i) {
-      f.p[1] += dRol / M.A * M.ALT * .75;
+      f.p[1] = lim(f.p[1] + dRol / M.A * M.ALT * .75, -M.ALT * .95, M.ALT * .95); // numa rolagem longa, o cardume espera logo fora da tela
       var a = [centro[0] + (f.o[0] * cos(gira) - f.o[2] * sin(gira)) * k, centro[1] + (f.o[1] + sin(t * 1.1 + i) * .12) * k, centro[2] + (f.o[0] * sin(gira) + f.o[2] * cos(gira)) * k];
-      var ac = [(a[0] - f.p[0]) * 1.5, (a[1] - f.p[1]) * 1.5, (a[2] - f.p[2]) * 1.5];
+      var forca = 1.5; if (com.length && i % 5 < 4) { // quatro em cada cinco vão buscar um grão
+        var j0 = i % com.length, q = com[j0]; forca = 2.6; a = [q[0] + f.o[0] * .16, q[1] + f.o[1] * .22, q[2] + f.o[2] * .4]; if (Math.hypot(f.p[0] - q[0], f.p[1] - q[1]) < .2) pratos[j0].r -= dt * .9;
+      }
+      var ac = [(a[0] - f.p[0]) * forca, (a[1] - f.p[1]) * forca, (a[2] - f.p[2]) * forca];
       [[r, 1.7, 26], [tart, 1.5, 12]].forEach(function (q) {
         if (!q[0]) return; var dx = f.p[0] - q[0][0], dy = f.p[1] - q[0][1], d = Math.hypot(dx, dy) || .01;
         if (d < q[1]) { var s = (q[1] - d) / q[1] * q[2] / d; ac[0] += dx * s; ac[1] += dy * s * .8; }
@@ -205,9 +219,14 @@ window.Vida = function (gl, programa, c) {
   }
   function passoMata(dt, z, larguraVer) {
     var topo = Math.max(M.y, z.mata + 30), base = Math.min(M.y + M.A, z.pag), visivel = base - topo > 60;
+    var ro = c.rosto ? c.rosto() : null; // na foto do jabuti, as borboletas voam em volta do rosto dela, nunca por cima
     var B = borboletas.map(function (b, i) {
       if (b.y === null || b.y < M.y - 500 || b.y > M.y + M.A + 500) { b.y = topo + al(.1, .9) * Math.max(80, base - topo); b.x = Math.random() < .5 ? -40 : M.L + 40; b.alvo = null; }
       if (!b.alvo || Math.hypot(b.alvo[0] - b.x, b.alvo[1] - b.y) < 50) b.alvo = [al(.04, .96) * M.L, topo + al(.05, .95) * Math.max(80, base - topo)];
+      if (ro) {
+        var gx = b.alvo[0] - ro[0], gy = b.alvo[1] - ro[1], gd = Math.hypot(gx, gy) || 1; if (gd < ro[2]) { b.alvo[0] = ro[0] + gx / gd * ro[2] * 1.3; b.alvo[1] = ro[1] + gy / gd * ro[2] * 1.3; }
+        gx = b.x - ro[0]; gy = b.y - ro[1]; gd = Math.hypot(gx, gy) || 1; if (gd < ro[2]) { var gf = (1.2 - gd / ro[2]) * 1500 * dt / gd; b.vx += gx * gf; b.vy += gy * gf; }
+      }
       var dx = b.alvo[0] - b.x, dy = b.alvo[1] - b.y, d = Math.hypot(dx, dy) || 1, ry = rato.y + M.y, fx = b.x - rato.x, fy = b.y - ry, fd = Math.hypot(fx, fy);
       b.vx += dx / d * 150 * dt; b.vy += dy / d * 150 * dt; if (fd < 130 && t - rato.quando < 2) { b.vx += fx / fd * 900 * dt; b.vy += fy / fd * 900 * dt; }
       var k = Math.exp(-dt * 1.3); b.vx *= k; b.vy *= k; b.bate += dt * (sin(t * .9 + i * 2) > .55 ? 3 : 15);
@@ -234,12 +253,12 @@ window.Vida = function (gl, programa, c) {
     ponteiro: function (x, y) { // rastro de bolhas quando o movimento é rápido
       var d = Math.hypot(x - rato.x, y - rato.y); if (d > 26 && d < 400 && y + M.y < c.zonas().costa - 60 && Math.random() < .5) bolha(x, y + M.y, al(2, 5)); rato.x = x; rato.y = y; rato.quando = t;
     },
-    sopro: sopro,
+    sopro: sopro, alimentar: alimentar,
     mergulho: function () { M = c.medidas(); for (var i = 0; i < (peq ? 90 : 170); i++) bolha(al(0, 1) * M.L, M.y + al(.35, 1.5) * M.A, al(2, 13) * (Math.random() < .12 ? 1.8 : 1), 0); },
     fundo: function (dt, tempo, dRol, alfa, agua, tart) { // atrás da tartaruga principal
       M = c.medidas(); t = tempo; pn = 0;
       if (alfa <= 0) return;
-      cardume(dt, dRol, tart); passoRaia(dt, dRol);
+      passoComida(dt, c.zonas()); cardume(dt, dRol, tart); passoRaia(dt, dRol);
       if (raia.ativa) { var f = norm([raia.l, sin(raia.s) * .14, .12]); lote(1, [{ p: [raia.x, raia.y + sin(raia.s) * .3, -4.5], e: peq ? .95 : 1.5, f: f, u: norm([0, .55, .83]), fase: raia.f, a: alfa, nevoa: .34 }], agua); }
       lote(0, peixes.map(function (p) { return { p: p.p, e: p.e * (peq ? .8 : 1), f: p.d, u: [0, 1, .15], fase: p.fase, a: alfa, nevoa: lim(.30 - p.p[2] * .06, .2, .6) }; }), agua);
     },
@@ -251,6 +270,7 @@ window.Vida = function (gl, programa, c) {
         lote(5, C.map(function (o) { return Object.assign({}, o, { p: [(o.p[0] + d) * 1.04, (o.p[1] - d * 1.5) * 1.04, -.4] }); }), null, true); lote(5, C);
       }
       if (z.mata - M.y < M.A) { m = passoMata(dt, z); gl.clear(gl.DEPTH_BUFFER_BIT); lote(3, m[1]); lote(2, m[0]); }
+      if (alfa > 0) comida.forEach(function (o) { ponto(o.x, o.y - M.y, o.r * 2, Math.min(1, o.t * 4) * alfa, 2); });
       for (var i = bolhas.length - 1; i >= 0; i--) {
         var b = bolhas[i]; if (b.esp > 0) { b.esp -= dt; continue; }
         b.f += dt * 4 * b.n; b.y -= b.v * dt; b.x += sin(b.f) * 16 * dt; var y = b.y - M.y;
